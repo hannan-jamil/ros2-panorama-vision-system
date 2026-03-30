@@ -1,16 +1,12 @@
 # 360° Panoramic Vision Integration for Rover Perception
 
-## Deliverable 4 – Multimodal Sensors for Optimized Path Planning
-
 ---
 
 ## 1. Overview
 
-This phase of the project focuses on completing the rover’s perception system by integrating a **panoramic vision module** into the existing sensor setup. Prior to this stage, the rover already had a working **3D LiDAR** for spatial mapping and an **IMU** for motion and orientation tracking. However, there was still a missing component: **full visual awareness of the environment**.
+This focuses on completing the rover’s perception system by integrating a **panoramic vision module** into the existing sensor setup.
 
 A single camera or even a stereo pair is not sufficient for real-world navigation tasks, especially in complex or unknown environments. The goal here was therefore to design and implement a system that allows the rover to “see” in all directions simultaneously using a **360-degree panoramic image** generated from multiple cameras.
-
-This work is part of **Deliverable 4**, which emphasizes multimodal sensor integration rather than theoretical research. The focus is on **implementation, validation, and usability** within a simulation pipeline.
 
 ---
 
@@ -57,13 +53,6 @@ Initially, the cameras were placed slightly apart, which caused severe stitching
 
 The issue was resolved by placing all cameras at the exact same coordinates and only changing their orientation (yaw). This ensures that all images are geometrically consistent and can be stitched properly.
 
----
-
-## 📷 [PLACEHOLDER: Camera Cone Visualization]
-
-*(Insert image showing all camera frustums originating from one point)*
-
----
 
 ## 4. ROS 2 Integration and Data Flow
 
@@ -100,41 +89,8 @@ Finally, black regions introduced by transformation are removed by detecting val
 
 ---
 
-## 📷 [PLACEHOLDER: Final Panoramic Output]
 
-*(Insert stitched image from rqt_image_view)*
-
----
-
-## 6. Running and Visualizing the System
-
-To launch the rover with all sensors:
-
-```bash
-ros2 launch suparco_rover spawn_rover.launch.py
-```
-
-To run the panoramic stitching node:
-
-```bash
-python3 ~/nav_ws/src/suparco_rover/scripts/panorama_360.py
-```
-
-To visualize the output:
-
-```bash
-rqt_image_view
-```
-
-Then select:
-
-```
-/panorama/full
-```
-
----
-
-## 7. Parameter Tuning and Customization
+## 6. Parameter Tuning and Customization
 
 The system allows tuning of several parameters depending on the use case.
 
@@ -164,7 +120,7 @@ These parameters allow the system to be tuned for:
 
 ---
 
-## 8. Observations and Results
+## 7. Observations and Results
 
 After corrections and tuning, the system produces a stable panoramic output in real time. The transition between camera views is smooth, and the rover can observe its entire surroundings continuously.
 
@@ -174,13 +130,7 @@ The system performs reliably during rover movement and teleoperation, maintainin
 
 ---
 
-## 📷 [PLACEHOLDER: Teleoperation + Panorama View]
-
-*(Insert recording screenshot showing rover movement with live panorama)*
-
----
-
-## 9. Relation to Real Hardware Systems
+## 8. Relation to Real Hardware Systems
 
 This setup closely resembles real-world multi-camera systems used in:
 
@@ -198,29 +148,11 @@ The current implementation is a simplified but functionally similar version suit
 
 ---
 
-## 10. Limitations
+## 9. Limitations
 
 While the system works effectively, it is important to acknowledge its limitations.
 
 The stitching is not mathematically perfect, as it does not use feature-based alignment. The projection is approximate, and minor seams may still be visible. Additionally, the synchronization method is simple and may not be ideal for high-speed scenarios.
 
 However, these limitations are acceptable given the goal of this deliverable, which is implementation and integration rather than perfection.
-
----
-
-## 11. Conclusion
-
-This work completes the visual perception component of the rover by successfully integrating a panoramic vision system into the existing multimodal framework.
-
-With LiDAR, IMU, and panoramic vision working together, the rover now has a comprehensive understanding of its environment. This significantly improves its capability for navigation, obstacle avoidance, and future path planning tasks.
-
-This milestone demonstrates not only sensor integration but also practical problem-solving in robotics perception systems.
-
----
-
-## Final Remark
-
-At this stage, the rover is no longer relying on isolated sensors. It now operates with a **combined perception pipeline**, which is a fundamental requirement for real-world autonomous systems.
-
----
 

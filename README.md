@@ -37,6 +37,8 @@ Launch your robot simulation:
 
 ```bash
 ros2 launch <your_package> <your_launch>.py
+or
+ros2 launch your_simulation_package your_launch_file.launch.py
 ```
 
 Run the panoramic node:
@@ -60,6 +62,13 @@ Select:
 ## Example Output
 
 ![Panorama Output](images/panorama_output.png)
+
+## Project Structure
+
+- `scripts/` → Panorama stitching node  
+- `urdf_patch/` → Camera configuration for Gazebo  
+- `docs/` → Detailed implementation report  
+- `images/` → Output visualization  
 
 ## Notes
 
